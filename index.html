@@ -57,14 +57,67 @@ section{scroll-margin-top:110px}
 .yt-pill:hover{background:var(--red2);transform:translateY(-1px)}
 .yt-ico{width:21px;height:15px;flex:none}
 
-/* hero */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
-.hero-bg{position:absolute;inset:-3%;will-change:transform;animation:heroZoom 28s ease-in-out infinite alternate}
-@keyframes heroZoom{from{transform:scale(1.03) translate(0,0)}to{transform:scale(1.14) translate(-1.6%,-2.2%)}}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 32%;display:block;transform:scale(1.07);will-change:transform}
-.hero-bg::after{content:"";position:absolute;inset:0;background:
- linear-gradient(180deg,rgba(22,4,9,.82) 0%,rgba(34,6,15,.45) 30%,rgba(34,6,15,.52) 62%,var(--bg) 100%),
- radial-gradient(900px 520px at 50% 42%,rgba(124,22,48,.34),transparent 68%)}
+/* hero — Style 1: Floating Books on dark burgundy */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;
+ background:
+  radial-gradient(980px 560px at 50% 40%,rgba(168,50,78,.34),transparent 68%),
+  radial-gradient(720px 460px at 12% 18%,rgba(227,180,92,.13),transparent 65%),
+  radial-gradient(720px 460px at 88% 22%,rgba(227,180,92,.11),transparent 65%),
+  radial-gradient(1200px 700px at 50% 115%,rgba(124,22,48,.42),transparent 70%),
+  linear-gradient(180deg,#2b0714 0%,#200510 42%,#1a040c 72%,var(--bg) 100%)}
+.hero::before{content:"";position:absolute;inset:-60px;pointer-events:none;opacity:.55;
+ background-image:
+  radial-gradient(2px 2px at 12% 22%,rgba(242,209,138,.85),transparent 60%),
+  radial-gradient(1.6px 1.6px at 28% 68%,rgba(242,209,138,.6),transparent 60%),
+  radial-gradient(2.2px 2.2px at 44% 14%,rgba(253,246,234,.55),transparent 60%),
+  radial-gradient(1.5px 1.5px at 63% 78%,rgba(242,209,138,.65),transparent 60%),
+  radial-gradient(2px 2px at 78% 30%,rgba(253,246,234,.5),transparent 60%),
+  radial-gradient(1.6px 1.6px at 90% 62%,rgba(242,209,138,.7),transparent 60%),
+  radial-gradient(1.4px 1.4px at 8% 84%,rgba(253,246,234,.45),transparent 60%),
+  radial-gradient(1.8px 1.8px at 55% 88%,rgba(242,209,138,.5),transparent 60%),
+  radial-gradient(1.4px 1.4px at 36% 40%,rgba(253,246,234,.4),transparent 60%),
+  radial-gradient(1.7px 1.7px at 70% 10%,rgba(242,209,138,.6),transparent 60%);
+ animation:heroDust 26s ease-in-out infinite alternate}
+@keyframes heroDust{from{transform:translate3d(-14px,-8px,0)}to{transform:translate3d(14px,12px,0)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+ radial-gradient(760px 480px at 50% 46%,rgba(16,2,7,.52),transparent 72%),
+ linear-gradient(180deg,rgba(22,4,9,.55) 0%,transparent 22%,transparent 74%,var(--bg) 100%)}
+.hero-books{position:absolute;inset:0;z-index:1;pointer-events:none}
+.float-book{position:absolute;will-change:transform}
+.float-book-in{position:relative;aspect-ratio:2/3;border-radius:6px 13px 13px 6px;overflow:hidden;
+ border:1px solid rgba(227,180,92,.42);
+ box-shadow:0 34px 64px rgba(0,0,0,.68),0 0 44px rgba(227,180,92,.16),inset 0 0 0 1px rgba(253,246,234,.06);
+ animation:floatBook var(--dur,7s) ease-in-out var(--delay,0s) infinite alternate;will-change:transform}
+.float-book-in img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.float-book-in::before{content:"";position:absolute;left:0;top:0;bottom:0;width:11px;z-index:2;
+ background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(255,255,255,.16) 55%,transparent)}
+.float-book-in::after{content:"";position:absolute;inset:0;z-index:2;
+ background:linear-gradient(155deg,rgba(253,246,234,.14),transparent 42%,rgba(16,2,7,.34) 100%)}
+@keyframes floatBook{
+ from{transform:translateY(calc(var(--bob,12px) * -1)) rotate(calc(var(--r,0deg) - 1.6deg))}
+ to{transform:translateY(var(--bob,12px)) rotate(calc(var(--r,0deg) + 1.6deg))}}
+/* seven covers, three left / three right / one low — varied depth, size, tilt */
+.float-book:nth-child(1){left:4%;top:15%;width:clamp(92px,10.5vw,152px)}
+.float-book:nth-child(2){left:12.5%;top:43%;width:clamp(112px,12.5vw,184px)}
+.float-book:nth-child(3){left:4.5%;top:71%;width:clamp(84px,9vw,128px)}
+.float-book:nth-child(4){right:4%;top:14%;width:clamp(96px,11vw,158px)}
+.float-book:nth-child(5){right:12.5%;top:45%;width:clamp(116px,13vw,190px)}
+.float-book:nth-child(6){right:4.5%;top:72%;width:clamp(82px,8.6vw,122px)}
+.float-book:nth-child(7){left:23%;top:80%;width:clamp(72px,7.4vw,106px)}
+@media(max-width:1100px){
+ .float-book:nth-child(2){left:7%}.float-book:nth-child(5){right:7%}
+ .float-book:nth-child(7){left:19%}
+}
+@media(max-width:640px){
+ .float-book{opacity:.72}
+ .float-book:nth-child(1){left:-3%;top:13%;width:86px}
+ .float-book:nth-child(2){left:-6%;top:47%;width:104px;opacity:.55}
+ .float-book:nth-child(3){left:2%;top:76%;width:76px}
+ .float-book:nth-child(4){right:-3%;top:12%;width:90px}
+ .float-book:nth-child(5){right:-6%;top:49%;width:108px;opacity:.55}
+ .float-book:nth-child(6){right:2%;top:77%;width:74px}
+ .float-book:nth-child(7){display:none}
+}
 .hero-in{position:relative;z-index:2;padding:150px 22px 96px;max-width:980px;will-change:transform}
 .hero-brand{font-family:var(--display);font-weight:900;letter-spacing:.34em;font-size:clamp(15px,2.6vw,22px);
  text-shadow:0 3px 22px rgba(0,0,0,.75);margin:0 0 34px;text-indent:.34em}
@@ -366,7 +419,7 @@ footer{margin-top:120px;border-top:1px solid var(--line-soft);background:linear-
 </div>
 
 <header class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true"><img id="hero-img" src="data:," alt=""></div>
+  <div class="hero-books" id="hero-books" aria-hidden="true"></div>
   <div class="hero-in">
     <p class="hero-brand">STORIES OF US</p>
     <span class="eyebrow-pill">Regency Romance · Free to Read</span>
@@ -602,7 +655,19 @@ var BOOKS=[
 ];
 document.getElementById("favicon").href=LOGO;
 document.querySelectorAll(".logo-img").forEach(function(im){im.src=LOGO});
-document.getElementById("hero-img").src=COVERS[7];
+/* Style 1 Floating Books: the 7 real covers, each with its own depth/tilt/bob */
+var FLOAT_CFG=[
+ {id:1,depth:.42,r:-9,bob:11,dur:7.2,delay:-1.4,dim:.86},
+ {id:2,depth:.85,r:6,bob:15,dur:8.4,delay:-3.1,dim:1},
+ {id:3,depth:.34,r:-5,bob:9,dur:6.6,delay:-.6,dim:.8},
+ {id:4,depth:.5,r:8,bob:12,dur:7.8,delay:-2.2,dim:.9},
+ {id:5,depth:.95,r:-6,bob:16,dur:8.9,delay:-4.3,dim:1},
+ {id:6,depth:.38,r:5,bob:10,dur:7,delay:-1.9,dim:.82},
+ {id:7,depth:.26,r:-7,bob:8,dur:6.2,delay:-2.8,dim:.74}
+];
+document.getElementById("hero-books").innerHTML=FLOAT_CFG.map(function(c){
+ return '<div class="float-book" data-depth="'+c.depth+'"><div class="float-book-in" style="--r:'+c.r+'deg;--bob:'+c.bob+'px;--dur:'+c.dur+'s;--delay:'+c.delay+'s;filter:brightness('+c.dim+')"><img src="'+COVERS[c.id]+'" alt=""></div></div>';
+}).join("");
 var blobUrls={};
 function downloadUrl(id){if(!blobUrls[id])blobUrls[id]=URL.createObjectURL(new Blob([TEXTS[id]],{type:"text/plain;charset=utf-8"}));return blobUrls[id]}
 var FILTERS=["All Stories","Marriage in Trouble","She Stops Waiting","Secrets & Scandal","Second Chances"];
@@ -807,7 +872,8 @@ window.addEventListener("resize",paintCar);
 layoutCar();paintCar();
 
 /* ---- smooth motion engine: hero parallax + carousel glide + phone tilt ---- */
-var heroEl=document.querySelector(".hero"),heroImg=document.getElementById("hero-img"),
+var heroEl=document.querySelector(".hero"),
+    floatBooks=[].slice.call(document.querySelectorAll(".float-book")),
     heroIn=document.querySelector(".hero-in"),phoneEl=document.querySelector(".phone"),
     soonEl=document.getElementById("coming-soon");
 var hTX=0,hTY=0,hX=0,hY=0,pTX=0,pTY=0,pX=0,pY=0,phoneHover=false;
@@ -831,10 +897,14 @@ if(!REDUCED){
  (function motion(now){
   requestAnimationFrame(motion);
   var t=(now||0)/1000;
-  /* hero: picture drifts one way, headline the other — depth without jitter */
+  /* hero: floating books drift against the mouse, each by its depth;
+     headline moves the other way — smooth, no jitter */
   hX+=(hTX-hX)*.045;hY+=(hTY-hY)*.045;
   var sy=Math.min(window.scrollY,window.innerHeight);
-  heroImg.style.transform="translate("+(-hX*22)+"px,"+(-hY*14+sy*.16)+"px) scale(1.07)";
+  for(var fi=0;fi<floatBooks.length;fi++){
+   var fd=parseFloat(floatBooks[fi].getAttribute("data-depth"))||.5;
+   floatBooks[fi].style.transform="translate3d("+(-hX*46*fd).toFixed(2)+"px,"+(-hY*30*fd+sy*.22*fd).toFixed(2)+"px,0)";
+  }
   heroIn.style.transform="translate("+(hX*12)+"px,"+(hY*8-sy*.05)+"px)";
   heroIn.style.opacity=String(Math.max(.25,1-sy/(window.innerHeight*1.15)));
   /* books follow the mouse smoothly (paused while dragging) */
