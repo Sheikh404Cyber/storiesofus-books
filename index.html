@@ -29,20 +29,28 @@ button{font-family:var(--sans);cursor:pointer;min-height:44px}
 a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
 ::selection{background:var(--wine2);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
 section{scroll-margin-top:110px}
 
-/* floating pill header */
-.topbar{position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 16px;pointer-events:none}
-.topbar-in{pointer-events:auto;max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;
- background:rgba(24,4,11,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
- border:1px solid var(--line-soft);border-radius:999px;padding:9px 12px 9px 14px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+/* header: transparent over hero, morphs into floating pill on scroll */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;padding:0 30px;pointer-events:none;transition:all .45s ease}
+.topbar-in{pointer-events:auto;max-width:1300px;margin:0 auto;display:flex;align-items:center;gap:16px;
+ background:transparent;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);
+ border:1px solid transparent;border-radius:999px;padding:20px 4px;box-shadow:none;transition:all .45s ease}
+.topbar.scrolled{top:14px;padding:0 16px}
+.topbar.scrolled .topbar-in{max-width:1180px;background:rgba(24,4,11,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ border-color:var(--line-soft);padding:9px 12px 9px 14px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
 .brand{display:flex;align-items:center;gap:13px;text-decoration:none;min-width:0}
 .logo-chip{background:transparent;padding:0;display:flex;align-items:center;flex:none}
-.logo-chip img{height:56px;width:auto;display:block}
-.brand-name{font-family:var(--display);font-weight:800;letter-spacing:.24em;font-size:14.5px;white-space:nowrap}
+.logo-chip img{height:88px;width:auto;display:block;transition:height .45s ease;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55))}
+.topbar.scrolled .logo-chip img{height:54px}
+.brand-name{font-family:var(--display);font-weight:800;letter-spacing:.24em;font-size:14.5px;white-space:nowrap;
+ opacity:0;transform:translateX(-8px);max-width:0;overflow:hidden;transition:all .45s ease}
+.topbar.scrolled .brand-name{opacity:1;transform:none;max-width:220px}
 .brand-name em{font-family:var(--serif);font-style:italic;font-weight:600;letter-spacing:.02em;color:var(--gold2);font-size:16px}
 .nav{margin-left:auto;display:flex;align-items:center;gap:6px}
-.nav a{text-decoration:none;font-family:var(--sans);font-size:15.5px;color:var(--muted);padding:10px 14px;border-radius:999px;transition:.2s;white-space:nowrap}
+.nav a{text-decoration:none;font-family:var(--sans);font-size:15.5px;color:#f0ddc9;text-shadow:0 2px 12px rgba(0,0,0,.7);padding:10px 14px;border-radius:999px;transition:.25s;white-space:nowrap}
+.topbar.scrolled .nav a{color:var(--muted);text-shadow:none}
 .nav a:hover{color:var(--ink);background:rgba(253,246,234,.07)}
 .yt-pill{display:inline-flex;align-items:center;gap:9px;background:var(--red);color:#fff!important;font-weight:600;
  padding:11px 22px!important;border-radius:999px;box-shadow:0 10px 26px rgba(230,33,23,.42);transition:.2s}
@@ -51,12 +59,13 @@ section{scroll-margin-top:110px}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
-.hero-bg{position:absolute;inset:0}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 32%;display:block}
+.hero-bg{position:absolute;inset:-3%;will-change:transform;animation:heroZoom 28s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1.03) translate(0,0)}to{transform:scale(1.14) translate(-1.6%,-2.2%)}}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 32%;display:block;transform:scale(1.07);will-change:transform}
 .hero-bg::after{content:"";position:absolute;inset:0;background:
  linear-gradient(180deg,rgba(22,4,9,.82) 0%,rgba(34,6,15,.45) 30%,rgba(34,6,15,.52) 62%,var(--bg) 100%),
  radial-gradient(900px 520px at 50% 42%,rgba(124,22,48,.34),transparent 68%)}
-.hero-in{position:relative;z-index:2;padding:150px 22px 96px;max-width:980px}
+.hero-in{position:relative;z-index:2;padding:150px 22px 96px;max-width:980px;will-change:transform}
 .hero-brand{font-family:var(--display);font-weight:900;letter-spacing:.34em;font-size:clamp(15px,2.6vw,22px);
  text-shadow:0 3px 22px rgba(0,0,0,.75);margin:0 0 34px;text-indent:.34em}
 .eyebrow-pill{display:inline-block;font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
@@ -95,7 +104,7 @@ h1 .gold-line{display:block;font-family:var(--serif);font-style:italic;font-weig
 .stat span{font-family:var(--sans);font-size:14.5px;color:var(--muted);display:block;margin-top:8px}
 
 /* sections */
-.sec-head{text-align:center;padding:96px 0 0}
+.sec-head{text-align:center;padding:104px 0 0}
 .sec-eyebrow{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
 h2.sec-title{font-family:var(--display);font-weight:800;font-size:clamp(32px,5.4vw,54px);line-height:1.12;margin:14px 0 0}
 h2.sec-title em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--gold2)}
@@ -159,14 +168,28 @@ h2.sec-title em{font-family:var(--serif);font-style:italic;font-weight:600;color
 .tropes span{color:var(--muted)}
 
 /* footer */
-footer{margin-top:110px;border-top:1px solid var(--line-soft);background:rgba(0,0,0,.28);padding:52px 0 58px;text-align:center;color:var(--muted)}
-footer .logo-chip{display:inline-flex;padding:0}
-footer .logo-chip img{height:128px}
-footer p{margin:22px auto 0;max-width:34em}
-footer .foot-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:24px}
-footer .foot-nav a{font-family:var(--sans);font-size:14.5px;color:var(--muted);text-decoration:none;
- border:1px solid var(--line-soft);border-radius:999px;padding:8px 18px;transition:.2s}
-footer .foot-nav a:hover{color:var(--gold2);border-color:var(--gold)}
+footer{margin-top:120px;border-top:1px solid var(--line-soft);background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.42));padding:72px 0 0;color:var(--muted);text-align:left}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px}
+.foot-brand .logo-chip{display:inline-flex;padding:0}
+.foot-brand .logo-chip img{height:104px}
+.foot-brand p{margin:18px 0 0;max-width:19em;font-size:18px;line-height:1.6}
+.foot-yt{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--red);color:#fff;text-decoration:none;
+ font-family:var(--sans);font-weight:600;font-size:15.5px;padding:13px 26px;border-radius:999px;min-height:50px;
+ box-shadow:0 14px 32px rgba(230,33,23,.38);transition:.22s}
+.foot-yt:hover{background:var(--red2);transform:translateY(-2px)}
+.foot-col h4{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);margin:14px 0 22px}
+.foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:15px}
+.foot-col a,.foot-col button{font-family:var(--sans);font-size:15.5px;color:var(--muted);text-decoration:none;background:none;border:none;padding:0;min-height:0;text-align:left;transition:.2s}
+.foot-col a:hover,.foot-col button:hover{color:var(--gold2)}
+.foot-social{display:flex;gap:14px}
+.foot-social a{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+ border:1px solid var(--line-soft);transition:.22s}
+.foot-social a:hover{border-color:var(--gold);transform:translateY(-2px)}
+.foot-social svg{width:24px;height:17px}
+.foot-bottom{margin-top:64px;border-top:1px solid var(--line-soft);padding:26px 0 calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ display:flex;justify-content:space-between;gap:14px 36px;flex-wrap:wrap;font-family:var(--sans);font-size:14px;color:var(--muted2)}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;gap:40px}}
+@media(max-width:560px){.foot-grid{grid-template-columns:1fr;gap:34px}.foot-bottom{flex-direction:column}}
 
 /* detail modal */
 .overlay{position:fixed;inset:0;z-index:60;background:rgba(8,1,4,.78);backdrop-filter:blur(7px);
@@ -214,10 +237,11 @@ footer .foot-nav a:hover{color:var(--gold2);border-color:var(--gold)}
 
 
 /* 3D book carousel */
-.car-stage{position:relative;height:470px;margin-top:44px;perspective:1400px;touch-action:pan-y;cursor:grab;overflow:hidden}
+.car-stage{position:relative;height:470px;margin-top:44px;perspective:1400px;touch-action:pan-y;cursor:grab;overflow:hidden;--car-glow:radial-gradient(560px 240px at 50% 62%,rgba(227,180,92,.14),transparent 70%)}
+.car-stage::before{content:"";position:absolute;inset:auto 6% 18px;height:220px;background:var(--car-glow);pointer-events:none}
 .car-stage.dragging{cursor:grabbing}
 .car-book{position:absolute;left:50%;top:8px;width:252px;margin-left:-126px;aspect-ratio:2/3;border-radius:10px 16px 16px 10px;
- overflow:hidden;border:1px solid var(--line);box-shadow:0 34px 64px rgba(0,0,0,.65);transition:transform .55s cubic-bezier(.22,.9,.28,1),opacity .45s;
+ overflow:hidden;border:1px solid var(--line);box-shadow:0 34px 64px rgba(0,0,0,.65);transition:opacity .35s;will-change:transform;
  background:var(--panel);user-select:none;-webkit-user-select:none}
 .car-book img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;pointer-events:none}
 .car-book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;z-index:2;
@@ -247,7 +271,7 @@ footer .foot-nav a:hover{color:var(--gold2);border-color:var(--gold)}
 .notify input::placeholder{color:var(--muted2)}
 .notify input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(227,180,92,.14)}
 .notify-msg{font-family:var(--serif);font-style:italic;color:var(--gold2);font-size:20px;margin-top:22px;display:none}
-.phone-wrap{display:flex;justify-content:center;perspective:1200px}
+.phone-wrap{display:flex;justify-content:center;perspective:1200px;padding:10px 0}
 .phone{width:min(330px,86vw);border-radius:46px;padding:13px;background:linear-gradient(160deg,#3a2a2e,#12060a 60%);
  border:1px solid rgba(227,180,92,.35);box-shadow:0 48px 90px rgba(0,0,0,.7);transform:rotate(3deg);
  transform-style:preserve-3d;will-change:transform;animation:phoneSway 5.5s ease-in-out infinite alternate}
@@ -289,8 +313,11 @@ footer .foot-nav a:hover{color:var(--gold2);border-color:var(--gold)}
 @media(max-width:640px){
  .nav a:not(.yt-pill){display:none}
  .brand-name{display:none}
- .logo-chip img{height:52px}
- .hero-in{padding:132px 18px 80px}
+ .logo-chip img{height:66px}
+ .topbar{padding:0 16px}
+ .topbar.scrolled{padding:0 10px}
+ .topbar.scrolled .logo-chip img{height:46px}
+ .hero-in{padding:150px 18px 80px}
  .grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:16px}
  .card h3{font-size:16.5px}
  .poster-text{padding:16px 15px 14px}
@@ -448,13 +475,44 @@ footer .foot-nav a:hover{color:var(--gold2);border-color:var(--gold)}
 
 <footer>
   <div class="wrap">
-    <span class="logo-chip"><img class="logo-img" src="data:," alt="Stories of Us logo"></span>
-    <p>Original Regency romance, written for Stories of Us. Free to read, always.</p>
-    <div class="foot-nav">
-      <a href="#featured">Featured</a>
-      <a href="#shelf">Library</a>
-      <a href="#about">About</a>
-      <a href="https://youtube.com/@storiesofus-t9y" target="_blank" rel="noopener">Watch on YouTube</a>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="logo-chip"><img class="logo-img" src="data:," alt="Stories of Us logo"></span>
+        <p>Original Regency romance, made to be read and heard. Love that must be earned — free, always.</p>
+        <a class="foot-yt" href="https://youtube.com/@storiesofus-t9y" target="_blank" rel="noopener">
+          <svg class="yt-ico" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#fff"/><path d="M11.5 5.5v9l8-4.5z" fill="#e62117"/></svg>
+          @storiesofus-t9y
+        </a>
+      </div>
+      <nav class="foot-col" aria-label="Explore">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#shelf">Library</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="mailto:sheikhwachyt@gmail.com">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="Read">
+        <h4>Read</h4>
+        <ul>
+          <li><button data-read="1" data-chapter="0">Start Reading</button></li>
+          <li><a href="#shelf">Browse Books</a></li>
+          <li><a href="#coming-soon">Coming Soon</a></li>
+        </ul>
+      </nav>
+      <div class="foot-col">
+        <h4>Follow</h4>
+        <div class="foot-social">
+          <a href="https://youtube.com/@storiesofus-t9y" target="_blank" rel="noopener" aria-label="Stories of Us on YouTube">
+            <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#e62117"/><path d="M11.5 5.5v9l8-4.5z" fill="#fff"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Stories of Us. All rights reserved.</span>
+      <span>Regency romance · New stories weekly · Privacy · Terms</span>
     </div>
   </div>
 </footer>
@@ -632,7 +690,9 @@ document.getElementById("reader-back").addEventListener("click",function(){reade
 document.getElementById("font-up").addEventListener("click",function(){readerSize=Math.min(27,readerSize+1);page.style.setProperty("--reader-size",readerSize+"px")});
 document.getElementById("font-down").addEventListener("click",function(){readerSize=Math.max(17,readerSize-1);page.style.setProperty("--reader-size",readerSize+"px")});
 
-/* 3D carousel */
+/* 3D carousel — continuous coverflow: mouse position, drag and swipe all
+   feed one lerped position, so the books glide side to side smoothly. */
+var REDUCED=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var carIndex=3,carStage=document.getElementById("car-stage"),carBooks=[];
 BOOKS.forEach(function(b,i){
  var el=document.createElement("div");el.className="car-book";el.title=b.title;
@@ -643,15 +703,25 @@ BOOKS.forEach(function(b,i){
 var carDots=document.getElementById("car-dots");
 carDots.innerHTML=BOOKS.map(function(b,i){return '<button class="car-dot" data-car="'+i+'" aria-label="Go to story '+b.id+'"></button>'}).join("");
 carDots.addEventListener("click",function(e){var d=e.target.closest("[data-car]");if(d)goCar(parseInt(d.getAttribute("data-car"),10))});
-function layoutCar(){
- var narrow=window.innerWidth<640,step=narrow?118:196;
+var carPos=carIndex,carHover=0,carHoverTarget=0,dragX=null,dragDX=0;
+function carStep(){return window.innerWidth<640?118:196}
+function carTarget(){
+ var t=carIndex+carHover;
+ if(dragX!==null)t=carIndex-dragDX/carStep();
+ return Math.max(-.6,Math.min(BOOKS.length-.4,t));
+}
+function paintCar(){
+ var step=carStep();
  carBooks.forEach(function(el,i){
-  var off=i-carIndex,abs=Math.abs(off);
-  el.style.transform="translateX("+(off*step)+"px) translateZ("+(-abs*190)+"px) rotateY("+(off===0?0:(off<0?38:-38))+"deg) scale("+(off===0?1:Math.max(.72,1-abs*.1))+")";
-  el.style.zIndex=String(20-abs);
-  el.style.opacity=abs>3?"0":String(1-abs*.22);
-  el.style.pointerEvents=abs>3?"none":"auto";
+  var off=i-carPos,abs=Math.abs(off);
+  var rot=Math.max(-42,Math.min(42,-off*38));
+  el.style.transform="translateX("+(off*step)+"px) translateZ("+(-abs*190)+"px) rotateY("+rot+"deg) scale("+(abs<1?1-abs*.1:Math.max(.72,.9-(abs-1)*.09))+")";
+  el.style.zIndex=String(20-Math.round(abs));
+  el.style.opacity=abs>3.4?"0":String(Math.max(0,1-abs*.22));
+  el.style.pointerEvents=abs>3.4?"none":"auto";
  });
+}
+function layoutCar(){
  var b=BOOKS[carIndex];
  document.getElementById("car-info").innerHTML=
   '<div class="feat-trope" style="margin:0">Story '+b.id+' of 7 · '+esc(b.tropes.join(" · "))+'</div>'+
@@ -661,20 +731,73 @@ function layoutCar(){
   '<div class="feat-actions" style="justify-content:center"><button class="btn gold" data-read="'+b.id+'" data-chapter="0">Read Chapter One</button>'+
   watchBtn(b,"")+'<button class="btn ghost" data-detail="'+b.id+'">Details</button></div>';
  carDots.querySelectorAll(".car-dot").forEach(function(d,i){d.setAttribute("aria-current",i===carIndex?"true":"false")});
+ if(REDUCED){carPos=carIndex;paintCar()}
 }
 function goCar(i){carIndex=Math.max(0,Math.min(BOOKS.length-1,i));layoutCar()}
 document.getElementById("car-prev").addEventListener("click",function(){goCar(carIndex-1)});
 document.getElementById("car-next").addEventListener("click",function(){goCar(carIndex+1)});
-var dragX=null,dragDX=0;
-carStage.addEventListener("pointerdown",function(e){if(e.target.closest(".car-arrow"))return;dragX=e.clientX;dragDX=0;carStage.classList.add("dragging")});
-window.addEventListener("pointermove",function(e){if(dragX!==null)dragDX=e.clientX-dragX});
+carStage.addEventListener("pointerdown",function(e){if(e.target.closest(".car-arrow"))return;dragX=e.clientX;dragDX=0;carHoverTarget=0;carStage.classList.add("dragging")});
+window.addEventListener("pointermove",function(e){
+ if(dragX!==null){dragDX=e.clientX-dragX;return}
+ if(e.pointerType!=="mouse")return;
+ var r=carStage.getBoundingClientRect();
+ if(e.clientY<r.top-60||e.clientY>r.bottom+60){carHoverTarget=0;return}
+ var nx=(e.clientX-r.left)/r.width*2-1;
+ carHoverTarget=Math.max(-1,Math.min(1,nx))*.5;
+});
+carStage.addEventListener("pointerleave",function(){carHoverTarget=0});
 function endDrag(){if(dragX===null)return;carStage.classList.remove("dragging");
  if(dragDX<-55)goCar(carIndex+1);else if(dragDX>55)goCar(carIndex-1);
  dragX=null;setTimeout(function(){dragDX=0},60)}
 window.addEventListener("pointerup",endDrag);
 window.addEventListener("pointercancel",endDrag);
-window.addEventListener("resize",layoutCar);
-layoutCar();
+window.addEventListener("resize",paintCar);
+layoutCar();paintCar();
+
+/* ---- smooth motion engine: hero parallax + carousel glide + phone tilt ---- */
+var heroEl=document.querySelector(".hero"),heroImg=document.getElementById("hero-img"),
+    heroIn=document.querySelector(".hero-in"),phoneEl=document.querySelector(".phone"),
+    soonEl=document.getElementById("coming-soon");
+var hTX=0,hTY=0,hX=0,hY=0,pTX=0,pTY=0,pX=0,pY=0,phoneHover=false;
+heroEl.addEventListener("pointermove",function(e){
+ if(e.pointerType!=="mouse")return;
+ var r=heroEl.getBoundingClientRect();
+ hTX=(e.clientX-r.left)/r.width*2-1;
+ hTY=(e.clientY-r.top)/r.height*2-1;
+});
+heroEl.addEventListener("pointerleave",function(){hTX=0;hTY=0});
+soonEl.addEventListener("pointermove",function(e){
+ if(e.pointerType!=="mouse")return;
+ var r=phoneEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ pTX=Math.max(-1,Math.min(1,(e.clientX-cx)/(r.width*1.4)));
+ pTY=Math.max(-1,Math.min(1,(e.clientY-cy)/(r.height*1.4)));
+ phoneHover=true;
+});
+soonEl.addEventListener("pointerleave",function(){pTX=0;pTY=0;phoneHover=false});
+if(!REDUCED){
+ phoneEl.style.animation="none";
+ (function motion(now){
+  requestAnimationFrame(motion);
+  var t=(now||0)/1000;
+  /* hero: picture drifts one way, headline the other — depth without jitter */
+  hX+=(hTX-hX)*.045;hY+=(hTY-hY)*.045;
+  var sy=Math.min(window.scrollY,window.innerHeight);
+  heroImg.style.transform="translate("+(-hX*22)+"px,"+(-hY*14+sy*.16)+"px) scale(1.07)";
+  heroIn.style.transform="translate("+(hX*12)+"px,"+(hY*8-sy*.05)+"px)";
+  heroIn.style.opacity=String(Math.max(.25,1-sy/(window.innerHeight*1.15)));
+  /* books glide toward mouse / drag target */
+  carHover+=(carHoverTarget-carHover)*.06;
+  var ct=carTarget();
+  carPos+=(ct-carPos)*(dragX!==null?.32:.075);
+  if(Math.abs(ct-carPos)>.0004||dragX!==null)paintCar();
+  /* phone: gentle sway always, tilts toward the mouse on top */
+  pX+=(pTX-pX)*.055;pY+=(pTY-pY)*.055;
+  var sway=Math.sin(t*.85),bob=Math.sin(t*1.15)*7;
+  var ry=sway*8+pX*13,rx=-sway*1.6-pY*8,rz=sway*1.8+pX*2.2;
+  phoneEl.style.transform="translateY("+bob+"px) rotateY("+ry+"deg) rotateX("+rx+"deg) rotateZ("+rz+"deg)";
+  phoneEl.style.boxShadow=(34-pX*46-sway*22)+"px 52px 90px rgba(0,0,0,.72)";
+ })(0);
+}
 
 /* coming soon phone */
 var wave=document.getElementById("wave"),bars="";
@@ -700,6 +823,9 @@ document.getElementById("notify-form").addEventListener("submit",function(e){
  msg.innerHTML="Thank you, dear reader ❦ Follow <a href=\"https://youtube.com/@storiesofus-t9y\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--gold2)\">Stories of Us on YouTube</a> — the app announcement will appear there first.";
  msg.style.display="block";e.target.reset();
 });
+var topbarEl=document.querySelector(".topbar");
+function onScrollHeader(){topbarEl.classList.toggle("scrolled",window.scrollY>80)}
+window.addEventListener("scroll",onScrollHeader,{passive:true});onScrollHeader();
 document.addEventListener("keydown",function(e){
  if(e.key==="Escape"){reader.classList.remove("open");detail.classList.remove("open")}
 });
