@@ -153,7 +153,7 @@ h2.sec-title em{font-family:var(--serif);font-style:italic;font-weight:600;color
 .poster-couple{font-family:var(--serif);font-style:italic;color:#ecd9c4;font-size:16px;margin-top:7px}
 .card-body{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1}
 .hook{color:var(--muted);font-size:17px;margin:0 0 14px;flex:1}
-.card .meta{margin:0 0 18px}
+.card .meta{margin:0 0 12px}
 .card-actions{display:flex;gap:8px;flex-wrap:wrap}
 .card-actions .btn{flex:1 1 auto;padding:10px 14px}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);font-style:italic;padding:56px 0;font-size:21px}
@@ -186,10 +186,23 @@ footer{margin-top:120px;border-top:1px solid var(--line-soft);background:linear-
  border:1px solid var(--line-soft);transition:.22s}
 .foot-social a:hover{border-color:var(--gold);transform:translateY(-2px)}
 .foot-social svg{width:24px;height:17px}
+.foot-social svg.fb-ico{width:24px;height:24px}
 .foot-bottom{margin-top:64px;border-top:1px solid var(--line-soft);padding:26px 0 calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
  display:flex;justify-content:space-between;gap:14px 36px;flex-wrap:wrap;font-family:var(--sans);font-size:14px;color:var(--muted2)}
 @media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;gap:40px}}
 @media(max-width:560px){.foot-grid{grid-template-columns:1fr;gap:34px}.foot-bottom{flex-direction:column}}
+
+/* youtube stats */
+.yt-stats{display:inline-flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;
+ background:rgba(22,4,9,.55);border:1px solid var(--line-soft);border-radius:999px;padding:8px 18px;
+ font-family:var(--sans);font-size:13.5px;color:var(--muted)}
+.yt-stat{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.yt-stat svg{width:19px;height:19px;flex:none;color:var(--gold2)}
+.yt-stat b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.yt-stats.soon-pill{color:var(--gold2);letter-spacing:.14em;text-transform:uppercase;font-size:11.5px;font-weight:600}
+.card .yt-stats{margin:0 0 16px;align-self:flex-start;padding:7px 14px;gap:13px}
+.btn.coming-soon{background:transparent;border:1px dashed var(--line);color:var(--gold2)}
+.btn.coming-soon:hover{border-color:var(--gold);color:var(--gold2)}
 
 /* detail modal */
 .overlay{position:fixed;inset:0;z-index:60;background:rgba(8,1,4,.78);backdrop-filter:blur(7px);
@@ -240,8 +253,9 @@ footer{margin-top:120px;border-top:1px solid var(--line-soft);background:linear-
 .car-stage{position:relative;height:470px;margin-top:44px;perspective:1400px;touch-action:pan-y;cursor:grab;overflow:hidden;--car-glow:radial-gradient(560px 240px at 50% 62%,rgba(227,180,92,.14),transparent 70%)}
 .car-stage::before{content:"";position:absolute;inset:auto 6% 18px;height:220px;background:var(--car-glow);pointer-events:none}
 .car-stage.dragging{cursor:grabbing}
+.car-track{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;transition:none}
 .car-book{position:absolute;left:50%;top:8px;width:252px;margin-left:-126px;aspect-ratio:2/3;border-radius:10px 16px 16px 10px;
- overflow:hidden;border:1px solid var(--line);box-shadow:0 34px 64px rgba(0,0,0,.65);transition:opacity .35s;will-change:transform;
+ overflow:hidden;border:1px solid var(--line);box-shadow:0 34px 64px rgba(0,0,0,.65);transition:none;will-change:transform;
  background:var(--panel);user-select:none;-webkit-user-select:none}
 .car-book img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;pointer-events:none}
 .car-book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;z-index:2;
@@ -382,15 +396,16 @@ footer{margin-top:120px;border-top:1px solid var(--line-soft);background:linear-
   <div class="sec-head">
     <div class="sec-eyebrow">Swipe the Shelf</div>
     <h2 class="sec-title">Choose Your <em>Next Duke</em></h2>
-    <p class="sec-sub">Drag or swipe left and right — the books turn with you. The story in the middle is yours to read or watch.</p>
+    <p class="sec-sub">Move your mouse and the books glide with you — or drag and swipe to turn the shelf. The story in the middle is yours to read or watch.</p>
   </div>
-  <div class="car-stage" id="car-stage" aria-label="Book carousel — drag to change book">
+  <div class="car-stage" id="car-stage" aria-label="Book carousel — move your mouse, drag or swipe to change book">
+    <div class="car-track" id="car-track"></div>
     <button class="car-arrow car-prev" id="car-prev" aria-label="Previous book">‹</button>
     <button class="car-arrow car-next" id="car-next" aria-label="Next book">›</button>
   </div>
   <div class="car-info" id="car-info"></div>
   <div class="car-dots" id="car-dots"></div>
-  <div class="car-hint">← Drag · Swipe · Tap a side book →</div>
+  <div class="car-hint">← Move Mouse · Drag · Swipe · Tap a side book →</div>
 </section>
 
 <section class="wrap" id="featured">
@@ -507,6 +522,10 @@ footer{margin-top:120px;border-top:1px solid var(--line-soft);background:linear-
           <a href="https://youtube.com/@storiesofus-t9y" target="_blank" rel="noopener" aria-label="Stories of Us on YouTube">
             <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#e62117"/><path d="M11.5 5.5v9l8-4.5z" fill="#fff"/></svg>
           </a>
+          <!-- FACEBOOK_LINK_HERE: replace href="#" below with the Facebook page link (and remove onclick) -->
+          <a href="#" onclick="return false" aria-label="Stories of Us on Facebook" title="Facebook — link coming soon">
+            <svg class="fb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path d="M13.6 21v-6.9h2.3l.35-2.7h-2.65V9.7c0-.78.22-1.31 1.34-1.31h1.43V5.98c-.25-.03-1.1-.11-2.08-.11-2.06 0-3.47 1.26-3.47 3.57v1.96H8.5v2.7h2.32V21h2.78z" fill="#fff"/></svg>
+          </a>
         </div>
       </div>
     </div>
@@ -554,28 +573,30 @@ var TEXTS={1:"The Duke Wanted Her Back. She Wanted Her Freedom.\nStories of Us\n
 /* EMBEDDED_DATA_END */
 </script>
 <script>
-/* youtubeUrl: paste each story's real YouTube video link here when uploaded.
-   While empty, Watch buttons open a YouTube search for the exact story title. */
+/* Per-story YouTube video + views/comments (checked 2026-12-31; no comments yet).
+   AUTO-UPDATE: on load the page fetches stats.json from the same site; when it
+   returns {"videos":{"VIDEO_ID":{"views":N,"comments":N}}} those numbers replace
+   the embedded ones below. If stats.json is missing, embedded numbers stay. */
 var BOOKS=[
-{id:1,youtubeUrl:"",title:"The Duke Wanted Her Back. She Wanted Her Freedom.",couple:"Cecily & Edmund, Duke of Ashcombe",chapters:22,words:"36,400",tropes:["Marriage in Trouble","She Stops Waiting"],
+{id:1,videoId:"H6ffrOPl5Vs",views:164,comments:0,title:"The Duke Wanted Her Back. She Wanted Her Freedom.",couple:"Cecily & Edmund, Duke of Ashcombe",chapters:22,words:"36,400",tropes:["Marriage in Trouble","She Stops Waiting"],
  hook:"She asked her husband for a house of her own. He agreed — certain she would come back.",
  syn:"For seven years Cecily was the perfect duchess: quiet, dutiful, and invisible in her own marriage. Then one morning at breakfast she calmly asked Edmund to finance a separate household for her by the sea. He signed the papers, expecting loneliness to send her home within the season. Instead, in the little harbour town of Marling Cove, Cecily builds a life that is finally hers — and Edmund discovers that winning his wife back will cost him the one thing he has never surrendered: control."},
-{id:2,youtubeUrl:"",title:"Now the Duke Had to Wait for His Wife's Invitation",couple:"Eleanor & Henry Ashbourne",chapters:20,words:"36,600",tropes:["Marriage in Trouble","Secrets & Scandal"],
+{id:2,videoId:"7iWxFQYRcA4",views:16,comments:0,title:"Now the Duke Had to Wait for His Wife's Invitation",couple:"Eleanor & Henry Ashbourne",chapters:20,words:"36,600",tropes:["Marriage in Trouble","Secrets & Scandal"],
  hook:"For five years he complimented his wife instead of confiding in her. Then a scandal forced him to learn the difference.",
  syn:"Henry and Eleanor are, in every public particular, an exemplary duke and duchess. In private they have become courteous strangers. Then an unsigned note reaches Henry at his club, and frightened for Eleanor, he investigates in silence — the old habit that built the distance between them. But silence is exactly what a blackmailer counts on. Eleanor refuses to be protected like a possession; she sets her own conditions and stops waiting. Now the Duke must ask, listen, and earn his way back into his own marriage — one invitation at a time."},
-{id:3,youtubeUrl:"",title:"The Earl Outbid Her for Her Mother's Desk — Then He Needed Her Help",couple:"Louisa Fenwick & Julian Hartley, Earl of Wexford",chapters:20,words:"37,100",tropes:["Secrets & Scandal","She Stops Waiting"],
+{id:3,videoId:"yP0Cz0886YM",views:63,comments:0,title:"The Earl Outbid Her for Her Mother's Desk — Then He Needed Her Help",couple:"Louisa Fenwick & Julian Hartley, Earl of Wexford",chapters:20,words:"37,100",tropes:["Secrets & Scandal","She Stops Waiting"],
  hook:"He outbid her for the one thing she could not bear to lose. Then he came back, asking for her help.",
  syn:"Louisa came to the auction for a single lot: her late mother's writing desk, the last piece of home she could still hope to save. Julian Hartley raised his hand once — and the desk was his. But the desk holds the first clue to a secret tied to a disgrace buried for twenty-six years. To uncover the truth, he needs the help of the woman he outbid; to reclaim what is hers, Louisa must work beside the man she has every reason to resent. In Regency Gloucestershire, 1814, two proud people must decide what justice is worth."},
-{id:4,youtubeUrl:"",title:"She Had to Plan Her Brother's Wedding With Her Former Fiancé",couple:"Harriet Ellison & Captain Adrian Westcott",chapters:20,words:"37,600",tropes:["Second Chances","She Stops Waiting"],
+{id:4,videoId:"iyeJm9hiH48",views:128,comments:0,title:"She Had to Plan Her Brother's Wedding With Her Former Fiancé",couple:"Harriet Ellison & Captain Adrian Westcott",chapters:20,words:"37,600",tropes:["Second Chances","She Stops Waiting"],
  hook:"Seven years ago she ended their engagement with a single letter. Now she must plan a wedding beside him.",
  syn:"Harriet knows Adrian's handwriting before she breaks the seal. He has not written her name in seven years, not since the summer of 1808, when she let him go without a scene. Now her brother Edward is to marry Adrian's sister Sophie, and the former lovers must settle everything together — the banns, the breakfast, the guest list, the settlement. Every wedding decision becomes an argument they have waited seven years to have, with the wedding fixed for the twenty-first of September."},
-{id:5,youtubeUrl:"",title:"She Would Paint the Duke's Late Wife, but Never Take Her Place",couple:"Amelia Marlow & Gabriel, Duke of Ellingham",chapters:20,words:"35,500",tropes:["Second Chances","She Stops Waiting"],
+{id:5,videoId:"r0OJuM2tnT0",views:31,comments:0,title:"She Would Paint the Duke's Late Wife, but Never Take Her Place",couple:"Amelia Marlow & Gabriel, Duke of Ellingham",chapters:20,words:"35,500",tropes:["Second Chances","She Stops Waiting"],
  hook:"“That is not my wife.” He wanted the perfect woman he lost — not the real one she kept finding.",
  syn:"Portrait painter Amelia Marlow is hired to paint the late Duchess of Ellingham for her young daughter. But everyone at Thornbury Hall remembers Isobel differently, and the grieving Duke wants the perfect woman he lost, not the real one Amelia keeps finding in their memories. Amelia will paint the truth. She will not become a replacement. And Gabriel must learn to love again without asking her to erase the woman who came before."},
-{id:6,youtubeUrl:"",title:"The Duke Asked for Three Introductions. He Fell for the Matchmaker.",couple:"Rosamund Langley & Alexander Whitmore, Duke of Westerdale",chapters:20,words:"34,600",tropes:["Second Chances","She Stops Waiting"],
+{id:6,videoId:"Rk75ZARwhIU",views:9,comments:0,title:"The Duke Asked for Three Introductions. He Fell for the Matchmaker.",couple:"Rosamund Langley & Alexander Whitmore, Duke of Westerdale",chapters:20,words:"34,600",tropes:["Second Chances","She Stops Waiting"],
  hook:"“You have described a horse, Your Grace.” She knew exactly who should marry whom — everyone but herself.",
  syn:"Rosamund Langley, twenty-eight and long overlooked by London society, knows exactly who should marry whom. So when the Duke of Westerdale asks her to introduce him to three suitable brides, she agrees — even as another gentleman begins courting her. But with every introduction, the Duke discovers the woman he truly wants is the one arranging his marriage. The trouble is, he had already considered Rosamund once… and crossed her off his list."},
-{id:7,youtubeUrl:"",title:"They Married for the Children. Would He Choose Her for Herself?",couple:"Charlotte Hollis & Gideon Thorne, Earl of Netherby",chapters:20,words:"35,100",tropes:["Marriage in Trouble","Second Chances"],
+{id:7,videoId:"",views:null,comments:null,title:"They Married for the Children. Would He Choose Her for Herself?",couple:"Charlotte Hollis & Gideon Thorne, Earl of Netherby",chapters:20,words:"35,100",tropes:["Marriage in Trouble","Second Chances"],
  hook:"A practical marriage to keep two orphaned children together. But what happens when the children no longer need it?",
  syn:"Noah and Elsie have lost their parents, and their guardian Gideon plans to send the boy to school and the girl to Bath — each provided for, each alone. Their aunt Charlotte will not allow it. The only way to keep the children together is a practical marriage to a near-stranger, in a Yorkshire house that has forgotten how to be a home. As the children heal, the marriage's original reason dissolves — and Charlotte must learn whether Gideon would ever choose her for herself."}
 ];
@@ -588,18 +609,46 @@ var FILTERS=["All Stories","Marriage in Trouble","She Stops Waiting","Secrets & 
 var activeFilter="All Stories",query="";
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function book(id){return BOOKS.filter(function(b){return b.id===id})[0]}
-function ytUrl(b){return b.youtubeUrl?b.youtubeUrl:"https://www.youtube.com/results?search_query="+encodeURIComponent(b.title)}
+function ytUrl(b){return b.videoId?"https://www.youtube.com/watch?v="+b.videoId:"https://youtube.com/@storiesofus-t9y"}
 var YT_ICON='<svg class="yt-ico" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#fff"/><path d="M11.5 5.5v9l8-4.5z" fill="#e62117"/></svg>';
 function watchBtn(b,cls,label){
+ if(!b.videoId)return '<a class="btn coming-soon '+cls+'" href="https://youtube.com/@storiesofus-t9y" target="_blank" rel="noopener" aria-label="'+esc(b.title)+' — coming soon on YouTube">▶ Coming Soon</a>';
  return '<a class="btn red '+cls+'" href="'+esc(ytUrl(b))+'" target="_blank" rel="noopener" aria-label="Watch '+esc(b.title)+' on YouTube">'+YT_ICON+(label||"Watch on YouTube")+'</a>';
 }
+var EYE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>';
+var COMMENT_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>';
+function fmtNum(n){return new Intl.NumberFormat("en",{notation:"compact",maximumFractionDigits:1}).format(n)}
+function statsHtml(b){
+ if(!b.videoId)return '<div class="yt-stats soon-pill">▶ Coming soon on YouTube</div>';
+ return '<div class="yt-stats" data-yt-stats="'+b.videoId+'" aria-label="'+b.views+' YouTube views, '+b.comments+' comments">'+
+  '<span class="yt-stat">'+EYE_ICON+'<b data-yt-views>'+fmtNum(b.views)+'</b> views</span>'+
+  '<span class="yt-stat">'+COMMENT_ICON+'<b data-yt-comments>'+fmtNum(b.comments)+'</b> comments</span></div>';
+}
+/* auto-update views/comments from stats.json (same site); embedded numbers are the fallback */
+function applyYtStats(data){
+ if(!data||!data.videos)return;
+ BOOKS.forEach(function(b){
+  var st=b.videoId&&data.videos[b.videoId];if(!st)return;
+  if(typeof st.views==="number")b.views=st.views;
+  if(typeof st.comments==="number")b.comments=st.comments;
+  document.querySelectorAll('[data-yt-stats="'+b.videoId+'"]').forEach(function(el){
+   el.setAttribute("aria-label",b.views+" YouTube views, "+b.comments+" comments");
+   var v=el.querySelector("[data-yt-views]"),c=el.querySelector("[data-yt-comments]");
+   if(v)v.textContent=fmtNum(b.views);
+   if(c)c.textContent=fmtNum(b.comments);
+  });
+ });
+}
+if(window.fetch)fetch("stats.json",{cache:"no-store"}).then(function(r){
+ if(!r.ok)throw new Error("no stats.json");return r.json();
+}).then(applyYtStats).catch(function(){});
 var f=book(7);
 document.getElementById("featured-card").innerHTML=
  '<div class="feat-card"><div class="feat-poster"><img src="'+COVERS[7]+'" alt="Cover art for '+esc(f.title)+'"></div>'+
  '<div class="feat-body"><span class="feat-badge">★ Featured Story</span>'+
  '<div class="feat-trope">'+esc(f.tropes.join(" · "))+'</div><h3>'+esc(f.title)+'</h3>'+
  '<div class="couple">'+esc(f.couple)+'</div><p class="syn">'+esc(f.syn)+'</p>'+
- '<div class="meta">Story 7 · '+f.chapters+' chapters · '+f.words+' words · Free to read</div>'+
+ '<div class="meta">Story 7 · '+f.chapters+' chapters · '+f.words+' words · Free to read</div>'+statsHtml(f)+
  '<div class="feat-actions"><button class="btn gold" data-read="7" data-chapter="0">Read Chapter One</button>'+
  watchBtn(f,"")+
  '<button class="btn ghost" data-detail="7">About this book</button></div></div></div>';
@@ -624,7 +673,7 @@ function renderShelf(){
    '<div class="poster-text"><div class="poster-trope">'+esc(b.tropes.join(" · "))+'</div>'+
    '<h3>'+esc(b.title)+'</h3><div class="poster-couple">'+esc(b.couple)+'</div></div></div>'+
    '<div class="card-body"><p class="hook">'+esc(b.hook)+'</p>'+
-   '<div class="meta">'+b.chapters+' chapters · '+b.words+' words</div>'+
+   '<div class="meta">'+b.chapters+' chapters · '+b.words+' words</div>'+statsHtml(b)+
    '<div class="card-actions"><button class="btn gold small" data-read="'+b.id+'" data-chapter="0">Read free</button>'+
    watchBtn(b,"small","Watch")+
    '<button class="btn ghost small" data-detail="'+b.id+'">Details</button></div></div></article>';
@@ -640,7 +689,7 @@ function openDetail(id){
   '<div><span class="feat-badge">Story '+b.id+' of 7</span><h3>'+esc(b.title)+'</h3>'+
   '<div class="couple">'+esc(b.couple)+'</div><p class="syn">'+esc(b.syn)+'</p>'+
   '<div class="tags">'+b.tropes.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join("")+'</div>'+
-  '<div class="meta">'+b.chapters+' chapters · '+b.words+' words · Complete novel</div>'+
+  '<div class="meta">'+b.chapters+' chapters · '+b.words+' words · Complete novel</div>'+statsHtml(b)+
   '<div class="feat-actions"><button class="btn gold" data-read="'+b.id+'" data-chapter="0">Start reading</button>'+
   watchBtn(b,"")+
   '<a class="btn ghost" href="'+downloadUrl(b.id)+'" download="stories-of-us-story-'+b.id+'.txt">Download book</a></div></div></div>'+
@@ -693,20 +742,21 @@ document.getElementById("font-down").addEventListener("click",function(){readerS
 /* 3D carousel — continuous coverflow: mouse position, drag and swipe all
    feed one lerped position, so the books glide side to side smoothly. */
 var REDUCED=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var carIndex=3,carStage=document.getElementById("car-stage"),carBooks=[];
+var carIndex=3,carStage=document.getElementById("car-stage"),carTrack=document.getElementById("car-track"),carSection=document.getElementById("carousel"),carBooks=[];
 BOOKS.forEach(function(b,i){
  var el=document.createElement("div");el.className="car-book";el.title=b.title;
  el.innerHTML='<img src="'+COVERS[b.id]+'" alt="Cover art for '+esc(b.title)+'"><div class="car-label"><b>'+esc(b.title)+'</b></div>';
  el.addEventListener("click",function(){if(Math.abs(dragDX)<8&&i!==carIndex)goCar(i)});
- carStage.appendChild(el);carBooks.push(el);
+ carTrack.appendChild(el);carBooks.push(el);
 });
 var carDots=document.getElementById("car-dots");
 carDots.innerHTML=BOOKS.map(function(b,i){return '<button class="car-dot" data-car="'+i+'" aria-label="Go to story '+b.id+'"></button>'}).join("");
 carDots.addEventListener("click",function(e){var d=e.target.closest("[data-car]");if(d)goCar(parseInt(d.getAttribute("data-car"),10))});
-var carPos=carIndex,carHover=0,carHoverTarget=0,dragX=null,dragDX=0;
+var carPos=carIndex,dragX=null,dragDX=0;
+var followTX=0,followTR=0,followX=0,followR=0; /* mouse-follow: target/current translateX + rotateY */
 function carStep(){return window.innerWidth<640?118:196}
 function carTarget(){
- var t=carIndex+carHover;
+ var t=carIndex;
  if(dragX!==null)t=carIndex-dragDX/carStep();
  return Math.max(-.6,Math.min(BOOKS.length-.4,t));
 }
@@ -727,7 +777,7 @@ function layoutCar(){
   '<div class="feat-trope" style="margin:0">Story '+b.id+' of 7 · '+esc(b.tropes.join(" · "))+'</div>'+
   '<h3>'+esc(b.title)+'</h3><div class="couple">'+esc(b.couple)+'</div>'+
   '<p class="syn" style="margin-inline:auto">'+esc(b.hook)+'</p>'+
-  '<div class="meta">'+b.chapters+' chapters · '+b.words+' words · Free to read</div>'+
+  '<div class="meta">'+b.chapters+' chapters · '+b.words+' words · Free to read</div><div>'+statsHtml(b)+'</div>'+
   '<div class="feat-actions" style="justify-content:center"><button class="btn gold" data-read="'+b.id+'" data-chapter="0">Read Chapter One</button>'+
   watchBtn(b,"")+'<button class="btn ghost" data-detail="'+b.id+'">Details</button></div>';
  carDots.querySelectorAll(".car-dot").forEach(function(d,i){d.setAttribute("aria-current",i===carIndex?"true":"false")});
@@ -736,16 +786,18 @@ function layoutCar(){
 function goCar(i){carIndex=Math.max(0,Math.min(BOOKS.length-1,i));layoutCar()}
 document.getElementById("car-prev").addEventListener("click",function(){goCar(carIndex-1)});
 document.getElementById("car-next").addEventListener("click",function(){goCar(carIndex+1)});
-carStage.addEventListener("pointerdown",function(e){if(e.target.closest(".car-arrow"))return;dragX=e.clientX;dragDX=0;carHoverTarget=0;carStage.classList.add("dragging")});
+carStage.addEventListener("pointerdown",function(e){if(e.target.closest(".car-arrow"))return;dragX=e.clientX;dragDX=0;carStage.classList.add("dragging")});
 window.addEventListener("pointermove",function(e){
- if(dragX!==null){dragDX=e.clientX-dragX;return}
- if(e.pointerType!=="mouse")return;
- var r=carStage.getBoundingClientRect();
- if(e.clientY<r.top-60||e.clientY>r.bottom+60){carHoverTarget=0;return}
- var nx=(e.clientX-r.left)/r.width*2-1;
- carHoverTarget=Math.max(-1,Math.min(1,nx))*.5;
+ if(dragX!==null){dragDX=e.clientX-dragX;return} /* mouse-follow paused while dragging */
 });
-carStage.addEventListener("pointerleave",function(){carHoverTarget=0});
+/* mouse across the whole carousel section: shelf glides +-60px, tilts +-6deg */
+carSection.addEventListener("pointermove",function(e){
+ if(dragX!==null||e.pointerType!=="mouse")return;
+ var r=carSection.getBoundingClientRect();
+ var nx=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1));
+ followTX=nx*60;followTR=nx*6;
+});
+carSection.addEventListener("pointerleave",function(){followTX=0;followTR=0});
 function endDrag(){if(dragX===null)return;carStage.classList.remove("dragging");
  if(dragDX<-55)goCar(carIndex+1);else if(dragDX>55)goCar(carIndex-1);
  dragX=null;setTimeout(function(){dragDX=0},60)}
@@ -785,8 +837,12 @@ if(!REDUCED){
   heroImg.style.transform="translate("+(-hX*22)+"px,"+(-hY*14+sy*.16)+"px) scale(1.07)";
   heroIn.style.transform="translate("+(hX*12)+"px,"+(hY*8-sy*.05)+"px)";
   heroIn.style.opacity=String(Math.max(.25,1-sy/(window.innerHeight*1.15)));
-  /* books glide toward mouse / drag target */
-  carHover+=(carHoverTarget-carHover)*.06;
+  /* books follow the mouse smoothly (paused while dragging) */
+  if(dragX===null){
+   followX+=(followTX-followX)*.06;
+   followR+=(followTR-followR)*.06;
+   carTrack.style.transform="translateX("+followX.toFixed(2)+"px) rotateY("+followR.toFixed(3)+"deg)";
+  }
   var ct=carTarget();
   carPos+=(ct-carPos)*(dragX!==null?.32:.075);
   if(Math.abs(ct-carPos)>.0004||dragX!==null)paintCar();
